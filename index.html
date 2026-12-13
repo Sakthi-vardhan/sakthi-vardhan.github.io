@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakthivardhan Sankar - Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary: #00b4ff;
+    --accent: #00ffea;
+    --bg-page: #0f0f0f;
+    --bg-header: rgba(15,15,15,0.8);
+    --text-main: #ffffff;
+    --text-muted: #d0d0d0;
+    --btn-bg: #00b4ff;
+    --btn-bg-hover: #00ffea;
+}
+body.light {
+    --primary: #00e1ff;
+    --accent: #00ffa6;
+    --bg-page: #000;
+    --bg-header: rgba(0,0,0,0.75);
+    --text-main: #f5f5f5;
+    --text-muted: #b5b5b5;
+    --btn-bg: #00e1ff;
+    --btn-bg-hover: #00ffa6;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:var(--bg-page);color:var(--text-main);transition:background 0.6s,color 0.6s;overflow-x:hidden;}
+header{position:fixed;width:100%;top:0;left:0;display:flex;justify-content:space-between;align-items:center;padding:20px 60px;background:var(--bg-header);backdrop-filter:blur(10px);z-index:1000;}
+header h1{font-size:24px;font-weight:800;color:var(--primary);}
+nav a{margin:0 15px;text-decoration:none;font-weight:600;color:var(--text-main);font-size:16px;position:relative;}
+nav a::after{content:'';position:absolute;bottom:-5px;left:0;width:0%;height:2px;background:var(--primary);transition:width 0.3s;}
+nav a:hover::after{width:100%;}
+.toggle-btn{background:var(--btn-bg);padding:8px 15px;border-radius:20px;font-weight:bold;cursor:pointer;color:#000;border:none;}
+.toggle-btn:hover{background:var(--btn-bg-hover);color:#000;}
+#home{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(-45deg,#0f0f0f,#1a1a1a,#101820,#0f0f0f);background-size:400% 400%;animation:gradient 12s ease infinite;}
+@keyframes gradient{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+.hero-container{position:relative;width:220px;height:220px;margin-bottom:20px;}
+.hero-photo{
+    width:200px;height:200px;border-radius:50%;
+    background:#101820;
+    position:relative;z-index:2;animation:float 4s ease-in-out infinite alternate;
+    border:4px solid var(--primary);
+}
+.hero-glow{position:absolute;top:10px;left:10px;width:200px;height:200px;border-radius:50%;background:conic-gradient(var(--primary),var(--accent),var(--primary));filter:blur(30px);animation:spin 8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes float{0%{transform:translateY(0);}100%{transform:translateY(-15px);}}
+#typing-text{font-size:1.4rem;color:var(--accent);margin-bottom:15px;min-height:1.4em;}
+.btn{display:inline-block;padding:12px 25px;font-weight:600;color:#000;background:var(--btn-bg);border-radius:30px;text-decoration:none;margin:10px;}
+.btn:hover{background:var(--btn-bg-hover);}
+section{padding:120px 50px;text-align:center;}
+section h2{font-size:2.5rem;margin-bottom:20px;background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;color:transparent;}
+section p{max-width:900px;margin:auto;line-height:1.6;color:var(--text-muted);}
+.about-photo{
+    width:160px;height:160px;border-radius:50%;
+    background:#101820;
+    margin:auto;margin-bottom:20px;transition:0.4s;border:3px solid var(--primary);
+}
+.about-photo:hover{transform:scale(1.1);box-shadow:0 0 25px var(--accent);}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.show{opacity:1;transform:translateY(0);}
+.social-sidebar{position:fixed;top:40%;left:20px;display:flex;flex-direction:column;gap:15px;}
+.social-sidebar a{color:var(--primary);font-size:24px;transition:0.3s;}
+.social-sidebar a:hover{color:var(--accent);}
+.skills-grid,.projects{display:grid;gap:20px;margin-top:30px;}
+.skills-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+.skill-card,.project-card{background:rgba(255,255,255,0.05);padding:20px;border-radius:15px;text-align:left;}
+.skill-card h3{margin-bottom:15px;color:var(--primary);}
+.skill-card ul{list-style:none;padding-left:0;}
+.skill-card li{margin-bottom:8px;color:var(--text-main);}
+.projects{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.project-card img{width:100%;border-radius:10px;cursor:pointer;}
+.project-card h3{margin-top:10px;color:var(--primary);}
+#projectModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);justify-content:center;align-items:center;z-index:2000;}
+#projectModal .modal-box{background:#111;color:#fff;padding:20px;border-radius:10px;width:80%;max-width:700px;position:relative;text-align:left;}
+#projectModal img{width:100%;border-radius:10px;margin-bottom:15px;}
+#projectModal span{position:absolute;top:10px;right:20px;font-size:28px;cursor:pointer;}
+@media(max-width:768px){
+    header{flex-direction:column;padding:15px;}
+    nav{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;}
+    .hero-container{width:180px;height:180px;}
+    .hero-photo,.hero-glow{width:160px;height:160px;}
+}
+
+body.light{--bg-page:#f5fbff;--text-main:#102836;--bg-header:#fffffff5;--text-muted:#374957;--primary:#006594;--accent:#00695f}
+.light #home{background:#e5f6ff}
+#home{height:auto;min-height:100svh;padding:150px 15px 65px}
+.hero-photo{overflow:hidden;background:#f9f9f6;margin:auto;display:grid;align-items:center}
+.hero-glow{opacity:.55}
+#home h1{font-size:clamp(32px,5vw,72px);letter-spacing:-.045em}
+#typing-text{margin:8px 0 22px}
+.btn{margin:5px}.btn:last-child{background:transparent;border:1px solid var(--primary);color:var(--primary)}
+a{color:var(--primary)}.social-sidebar a{text-decoration:none;font:bold 18px Arial}
+section:not(#home){max-width:1240px;margin:auto;padding:90px 7%}
+button{cursor:pointer;border:0}
+.project-card{color:var(--text-muted);font-size:16px;border:1px solid #8099aa40}
+.project-card:hover{border-color:var(--primary)}
+.light :is(.project-card,.skill-card){background:white}
+dialog{margin:auto;padding:36px;width:min(90%,540px);border:1px solid var(--primary);background:var(--bg-page);color:var(--text-main);border-radius:18px;line-height:1.7}
+dialog button{float:right;color:var(--primary);background:transparent;font-size:26px}
+dialog::backdrop{background:#000b}
+@media(max-width:1100px){header{padding:14px 3%;flex-direction:row;flex-wrap:wrap}nav{order:3;width:100%;text-align:center;margin-top:10px}nav a{margin:4px 7px;font-size:13px}.social-sidebar{display:none}header h1{font-size:19px}#typing-text{font-size:17px}.projects,.skills-grid{grid-template-columns:1fr}.toggle-btn{padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero-photo svg{width:100%}.hero-container{display:grid;place-items:center}section{scroll-margin-top:50px}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;transform:scale(1.23);transform-origin:50% 34%}
+.hero-photo{display:block}
+.hero-glow{opacity:.36}
+#home,.light #home{background:transparent;animation:none}
+body{background:#03101c;isolation:isolate}
+.blueprint{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#58bfff0b 1px,transparent 1px),linear-gradient(90deg,#58bfff0b 1px,transparent 1px),radial-gradient(ellipse at center,#0b2d40,transparent 73%);background-size:38px 38px,38px 38px,100% 100%}
+.blueprint:before,.blueprint:after{content:"";position:absolute;inset:0;background:url(arm.svg) left -4vw center / 38vw auto no-repeat,url(ev.svg) right -8vw center / 43vw auto no-repeat;opacity:.56;animation:cycle 16s infinite ease-in-out}
+.blueprint:after{background-image:url(ev.svg),url(arm.svg);background-position:left -8vw center,right -5vw center;background-size:43vw auto,38vw auto;animation-delay:-8s;opacity:0}
+@keyframes cycle{0%,38%,100%{opacity:.56}50%,88%{opacity:0}}
+.light .blueprint{opacity:.48}
+#home h1{text-shadow:0 2px 15px var(--bg-page)}
+:is(.skill-card,.project-card,dialog,#about .bio,#contact){background:#071927f5;border:1px solid #2c5065;border-top:2px solid var(--primary);border-radius:14px;overflow:hidden}
+:is(.skill-card,.project-card,dialog):before{content:"";display:block;height:105px;margin:-20px -20px 18px;background:var(--drawing,url(arm.svg)) center / auto 96% no-repeat,repeating-linear-gradient(90deg,#1c577533 0 1px,transparent 1px 24px),linear-gradient(110deg,#061524,#0c3549);border-bottom:1px solid #225978}
+#internships .skill-card:nth-child(3),#internships .skill-card:nth-child(5),#skills .skill-card:nth-child(2),.project-card:is(:nth-child(2),:nth-child(4),:nth-child(5)){--drawing:url(ev.svg)}
+dialog:before{margin:-36px -36px 20px;height:145px}
+dialog{max-height:90svh;overflow:auto}
+.project-card{transition:transform .25s;display:flex;flex-direction:column;align-items:stretch}
+.project-card:before{flex:none}
+.project-card:hover{transform:translateY(-4px)}
+#about .bio,#contact{padding:38px 6%;background:linear-gradient(#071927e8,#071927e8),url(ev.svg) left center/40% auto no-repeat,url(arm.svg) right center/25% auto no-repeat,#071927}
+#contact{width:86%;margin-bottom:60px;overflow-wrap:anywhere}
+.light :is(#about .bio,#contact,dialog){background:white}
+@media(max-width:760px){.blueprint:before,.blueprint:after{background-size:51vw auto,54vw auto;background-position:left -10vw top 20%,right -9vw bottom 4%}#typing-text{min-height:2.7em}#home h1{line-height:1.15;margin-bottom:8px}}
+header h1 a,.toggle-btn,#home .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+header h1 a{font-style:italic;letter-spacing:-.055em;vertical-align:middle}
+header h1 svg{width:38px}
+.toggle-btn svg{width:22px}
+.toggle-btn,#home .btn{border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .2s,transform .2s}
+.toggle-btn{gap:7px;min-height:40px}
+#home .btn{width:min(260px,95%);padding:13px 14px;font-size:15px;gap:12px}
+#home .btn svg{width:27px}
+#home .btn:after{content:"";width:14px;height:15px;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 5px);transform:skew(-24deg);opacity:.66}
+#home .btn:last-child{background:var(--primary);position:relative;isolation:isolate;border:0}
+#home .btn:last-child:before{content:"";position:absolute;inset:1.5px;background:var(--bg-page);clip-path:inherit;z-index:-1}
+#home .btn:last-child:hover:before{background:var(--bg-header)}
+#home .btn:hover{transform:translateY(-2px)}
+:is(#home .btn,.toggle-btn):focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+@media(max-width:480px){header h1 a{font-size:16px;gap:4px}header h1 svg{width:28px}.toggle-btn{font-size:12px;gap:4px;padding:6px 10px}}
+
+.job:before{display:none}.job{width:min(94%,720px);padding:24px;overscroll-behavior:contain}
+.job::backdrop{background:#000c}
+.job form{position:sticky;top:0;float:right}
+.job button{width:42px;height:42px;background:var(--bg-page);border-radius:50%}
+.job h3{color:var(--primary);font-size:17px}.job p{margin:14px 0}
+.job img{width:100%;max-height:52svh;object-fit:contain;display:block;margin-bottom:8px}
+.job a{display:block;text-align:center}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:540px){.job{padding:16px}}
+
+#about .bio{max-width:930px;margin:auto;text-align:left;line-height:1.75;color:var(--text-muted)}
+.bio p+p{margin-top:1em}
+.bio h3{margin:1.3em 0 .5em;color:var(--primary)}
+.bio ul{padding-left:1.3em}
+.bio li::marker{color:var(--primary)}
+.bio dl{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin-bottom:1.6em}
+.bio dt{font-weight:600;color:var(--text-main)}
+@media(max-width:680px){.bio dl{display:block}.bio dd{margin-bottom:12px}}
+
+#internships,#skills{--panel:#071a29f7;--line:#255068;--shine:0 0 18px #00dfff29}
+.light #internships,.light #skills{--panel:#f9fdff;--line:#b5d5e4}
+#skills h2{margin-bottom:6px}
+.arsenal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px;text-align:left}
+.arsenal article{border-radius:16px;background:linear-gradient(130deg,#00bfff0d,transparent),var(--panel);border:1px solid var(--line);padding:clamp(16px,2vw,28px)}
+.arsenal article:last-child{grid-column:1/-1}
+.arsenal h3{display:flex;align-items:center;gap:12px;font-size:22px;margin-bottom:19px}
+.arsenal h3:before{content:"";width:16px;height:18px;transform:skew(-20deg);background:repeating-linear-gradient(90deg,var(--primary) 0 3px,transparent 3px 6px)}
+.arsenal ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.arsenal li{display:flex;align-items:center;gap:8px;font-size:14px;padding:9px 12px;border-radius:9px;background:#00bfff08;border:1px solid var(--line);transition:.2s;line-height:1.45}
+.arsenal svg{width:19px;flex:none;color:var(--primary)}
+.arsenal li:hover{border-color:var(--primary);box-shadow:var(--shine);background-color:var(--panel)}
+@media(max-width:780px){.arsenal{grid-template-columns:1fr}.arsenal li{font-size:13px;padding:8px}.arsenal ul{gap:8px}}
+
+#internships{max-width:1400px}
+#internships h2{margin-bottom:38px}
+.employers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 50px #00172833;overflow:hidden}
+.employer{--brand:255,103,76;--tile:#030303;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:42px 4px 34px;border:none;background:radial-gradient(ellipse at 50% 40%,rgba(var(--brand),.15),transparent 70%);color:var(--text-main);font-size:clamp(14px,1.3vw,18px);font-weight:600;letter-spacing:-.025em;transition:color .25s,background-color .25s}
+.employer:nth-child(2){--brand:49,186,255;--tile:white}
+.employer:nth-child(3){--brand:31,220,148;--tile:white}
+.employer:nth-child(4){--brand:131,159,255;--tile:white}
+.employer:nth-child(5){--brand:41,146,255;--tile:#002856}
+.employer+.employer:before{content:"";position:absolute;left:0;top:16%;height:68%;width:1px;background:linear-gradient(transparent,var(--line) 24% 76%,transparent)}
+.employer span{display:grid;place-items:center;width:94px;height:94px;background:var(--tile);border-radius:22px;box-shadow:0 8px 18px #0003;transition:transform .3s,box-shadow .3s}
+.employer i{display:block;width:60px;height:60px;transform:scale(1.24);border-radius:6px}
+.employer:nth-child(4) i{transform:scale(1.38)}
+.employer:is(:hover,:focus-visible){background-color:#00bfff0c;color:var(--primary)}
+.employer:is(:hover,:focus-visible) span{transform:translateY(-5px);box-shadow:0 10px 28px rgba(var(--brand),.32)}
+.employer:focus-visible{outline:2px solid var(--primary);outline-offset:-4px}
+@media(max-width:890px){
+.employers{grid-template-columns:1fr}
+.employer{flex-direction:row;justify-content:flex-start;gap:24px;padding:18px 9%;font-size:17px;background:radial-gradient(ellipse 180px 100px at 15% 50%,rgba(var(--brand),.12),transparent)}
+.employer+.employer:before{left:8%;top:0;width:84%;height:1px;background:var(--line)}
+.employer span{width:66px;height:66px;border-radius:15px;flex:none}
+.employer i,.employer:nth-child(4) i{transform:scale(.96)}
+}
+
+#projects{max-width:1440px;padding-inline:3%}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:35px}
+.work,.case{background:#071928;color:var(--text-main);border:1px solid #285069;border-radius:18px;text-align:left}
+.work{display:flex;flex-direction:column;padding:0 22px 18px;overflow:hidden;transition:.25s;line-height:1.5}
+.light :is(.work,.case){background:white}
+.work:is(:hover,:focus-visible){border-color:var(--ink);transform:translateY(-4px);box-shadow:0 8px 26px #00bfff22}
+.drawing{display:grid;place-items:center;width:calc(100% + 44px);margin:0 -22px 20px;background:radial-gradient(ellipse,color-mix(in srgb,var(--ink) 13%,transparent),transparent 75%),linear-gradient(#478baf16 1px,transparent 1px),linear-gradient(90deg,#478baf16 1px,transparent 1px),#061424;background-size:auto,22px 22px,22px 22px,auto;border-bottom:1px solid #285069}
+.drawing img{height:165px;width:92%;object-fit:contain;padding:8px;transition:transform .35s}
+.work:hover img{transform:scale(1.05)}
+.category{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:600;color:var(--ink)}
+.light .category{color:var(--primary)}
+.work strong{font-size:21px;line-height:1.3;margin:8px 0}
+.lead,.case p{font-size:15px;color:var(--text-muted)}
+.lead{margin-bottom:20px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tools span{font-size:12px;border:1px solid #6188a466;border-radius:6px;padding:4px 8px}
+.read{display:flex;justify-content:space-between;align-items:center;width:100%;border-top:1px solid #6188a444;padding-top:12px;margin-top:20px;color:var(--primary);font-weight:600;font-size:14px}
+.read span{font-size:19px}
+dialog.case:before{display:none}
+dialog.case{padding:0 22px 26px;width:min(94vw,640px);overflow:auto;overscroll-behavior:contain}
+.case form{position:sticky;top:10px;height:0;z-index:1}
+.case button{width:40px;height:40px;border-radius:50%;background:#03101c;color:white}
+.case h2{line-height:1.3;margin-bottom:12px}
+.case h3{color:var(--primary);margin:18px 0 4px;font-size:16px}
+@media(max-width:1060px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.works{grid-template-columns:1fr}#projects{padding-inline:6%}}
+
+section#contact{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:5%;padding:clamp(28px,5vw,70px);text-align:left;border-radius:24px;background:radial-gradient(ellipse at 0 100%,#00638659,transparent 58%),linear-gradient(#061726ed,#061726e8),url(arm.svg) left bottom/44% auto no-repeat,#041421}
+body.light section#contact{background:linear-gradient(120deg,#e2faff,white)}
+.invite strong,.channels small{display:block;text-transform:uppercase;font-size:11px;letter-spacing:2px;color:var(--primary);font-weight:600}
+.invite strong:before{content:"";display:inline-block;width:28px;height:2px;background:currentColor;vertical-align:middle;margin-right:10px}
+.invite h2{font-size:clamp(32px,3.6vw,54px);line-height:1.09;letter-spacing:-.05em;margin:18px 0;color:var(--text-main);background:none}
+.invite em{color:var(--accent);font-style:normal}
+.write,.channels a{display:flex;align-items:center;text-decoration:none;font-weight:600}
+.write{margin-top:25px;gap:26px;background:var(--btn-bg);width:fit-content;color:#031523;padding:13px 22px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.write:hover{background:var(--btn-bg-hover)}
+.channels{display:grid;gap:10px;min-width:0}
+.channels a{gap:16px;padding:17px;color:var(--text-main);border:1px solid #4180a466;border-radius:14px;background:#248dcc0a;font-size:clamp(13px,1.14vw,16px);transition:.2s}
+.channels a:after{content:"↗";margin-left:auto;color:var(--primary);font-size:20px}
+.channels svg{width:26px;flex:none;stroke:var(--primary);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none}
+.channels small{margin-bottom:4px}
+.channels a:is(:hover,:focus-visible){border-color:var(--primary);background:#009dcc16;box-shadow:0 0 20px #00bfff22;transform:translateY(-2px)}
+@media(max-width:950px){section#contact{grid-template-columns:1fr;gap:30px;width:92%;padding:26px 18px}.channels a{padding:14px 10px;gap:10px}.channels svg{width:21px}}
+@media(max-width:430px){.channels a:after{display:none}.channels a{font-size:12px}}
+</style>
+</head>
+<body><div class="blueprint" aria-hidden="true"></div>
+
+<header>
+    <h1><a href="#home"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21v-5l3-2 3-7h14l3 7 3 2v5H3zm3-7h20M6 17l4 1m16-1-4 1M5 22v3h4v-3m14 0v3h4v-3"/></svg>Sakthivardhan</a></h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#internships">Internships</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <button class="toggle-btn" onclick="toggleMode()"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7Q32 9 29 20Q28 25 16 25Q12 16 16 7ZM3 10h7M2 16h7M3 22h7"/></svg><span>Light Mode</span></button>
+</header>
+
+<div class="social-sidebar">
+    <a href="https://www.linkedin.com/in/sakthivardhan-s-81132b328/" target="_blank">in</a>
+    <a href="https://github.com/Sakthi-vardhan" target="_blank">GH</a>
+    <a href="mailto:sakthivardhan007@gmail.com" aria-label="Email Sakthivardhan">@</a>
+</div>
+
+<section id="home">
+    <div class="hero-container">
+        <div class="hero-glow"></div>
+        <div class="hero-photo"><img src="portrait.webp" alt="Sakthivardhan Sankar"></div>
+    </div>
+    <h1>Sakthivardhan Sankar</h1>
+    <div id="typing-text"></div>
+    <a href="#projects" class="btn"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 28h19l-2-4H5zM8 24l2-4m5 4-1-4M8 15l6-9m0 10 4-7M19 5l8 6m-10-2 7 5m-1 5-1-4 5-4 3 2"/><circle cx="11" cy="18" r="4"/><circle cx="16" cy="6" r="3"/></svg>View My Projects</a>
+    <a href="resume.pdf" class="btn" download><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13l7 7v19H6zM19 3v8h7M16 13v11m-5-5 5 5 5-5M2 9h4M2 15h4M2 21h4M26 15h4M26 21h4"/></svg>Download Resume</a>
+</section>
+
+<section id="about" class="reveal"><h2>About Me</h2>
+<article class="bio">
+<p><strong>I build systems that sense, think and move.</strong></p>
+<p>I'm Sakthivardhan, a Mechatronics Engineering undergraduate at KPR Institute of Engineering and Technology, Coimbatore, working at the intersection of mechanical engineering, electronics and software.</p>
+<p>From developing robotic arms to modelling EV battery thermal management systems, I enjoy turning engineering concepts into working solutions through simulation, experimentation and hands-on development.</p>
+<p>My interests lie in robotics, embedded systems, industrial automation and intelligent mobility. What drives me is the curiosity to understand how things work, the patience to discover why they fail and the ambition to make them work better.</p>
+</article></section>
+<section id="internships" class="reveal"><h2>Internships</h2><div class="employers"><button class="employer" aria-haspopup="dialog" aria-controls="job0" onclick="document.getElementById('job0').showModal()"><span aria-hidden="true"><i style="background:url(intern-0-logo.webp) -29px -11px"></i></span>InternPe</button><button class="employer" aria-haspopup="dialog" aria-controls="job1" onclick="document.getElementById('job1').showModal()"><span aria-hidden="true"><i style="background:url(intern-1-logo.webp) -36px -21px"></i></span>Faraday Ozone</button><button class="employer" aria-haspopup="dialog" aria-controls="job2" onclick="document.getElementById('job2').showModal()"><span aria-hidden="true"><i style="background:url(intern-2-logo.webp) -18px -16px"></i></span>Thennai</button><button class="employer" aria-haspopup="dialog" aria-controls="job3" onclick="document.getElementById('job3').showModal()"><span aria-hidden="true"><i style="background:white url(intern-3-logo.webp) center / auto 60px no-repeat"></i></span>TVS Mobility</button><button class="employer" aria-haspopup="dialog" aria-controls="job4" onclick="document.getElementById('job4').showModal()"><span aria-hidden="true"><i style="background:url(intern-4-logo.webp) -29px -22px"></i></span>Oasis Infobyte</button></div></section><dialog id="job0" class="job" aria-labelledby="title0"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="title0">InternPe</h2><h3>AutoCAD Intern</h3><small>8–22 June 2026</small><p>I explored the AutoCAD interface, created and saved drawings, and used commands and precision tools to draw basic 2D objects. I modified and duplicated geometry, organised layers and added annotations, hatching and dimensions. I also created blocks and prepared layouts for output.</p><a href="intern-0-certificate.webp" target="_blank" rel="noopener"><img loading="lazy" src="intern-0-certificate.webp" alt="InternPe internship certificate">Open full-size certificate ↗</a></dialog><dialog id="job1" class="job" aria-labelledby="title1"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="title1">Faraday Ozone</h2><h3>R&D Intern</h3><small>11 March – 11 April 2026</small><p>I worked on converting manual PCB testing into automated test equipment (ATE).</p><a href="intern-1-certificate.webp" target="_blank" rel="noopener"><img loading="lazy" src="intern-1-certificate.webp" alt="Faraday Ozone internship certificate">Open full-size certificate ↗</a></dialog><dialog id="job2" class="job" aria-labelledby="title2"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="title2">Thennai</h2><h3>Product Design and Development Intern</h3><small>December 2025 – January 2026</small><p>I worked on product design and explored how communication protocols allow electronic components to exchange data.</p></dialog><dialog id="job3" class="job" aria-labelledby="title3"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="title3">TVS Mobility</h2><h3>Ashok Leyland · Mechanical Training</h3><small>25 June – 5 July 2025</small><p>I learned the basics of vehicle fault diagnosis in the service department at the Nilambur outlet.</p><a href="intern-3-certificate.webp" target="_blank" rel="noopener"><img loading="lazy" src="intern-3-certificate.webp" alt="TVS Mobility internship certificate">Open full-size certificate ↗</a></dialog><dialog id="job4" class="job" aria-labelledby="title4"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="title4">Oasis Infobyte</h2><h3>Web Development Intern</h3><small>10 February – 15 March 2025</small><p>I practised writing HTML to structure web pages during my web development and design internship.</p><a href="intern-4-certificate.webp" target="_blank" rel="noopener"><img loading="lazy" src="intern-4-certificate.webp" alt="Oasis Infobyte internship certificate">Open full-size certificate ↗</a></dialog>
+<section id="skills" class="reveal"><h2>Technical Arsenal</h2><p>The hardware, software and engineering tools behind my projects.</p><div class="arsenal"><article><h3>Hardware</h3><ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12C4 -1 -3 20 6 17Q9 17 12 12C20 -1 27 20 18 17Q15 17 12 12M4 12h4m8 0h4m-2-2v4"/></svg>Arduino (UNO &amp; Mega)</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8Q12 -1 22 8M5 12Q12 5 19 12M8 16Q12 12 16 16M12 20v-1"/></svg>ESP8266 / NodeMCU</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>AVR Microcontrollers</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 8h6l3 3v10M21 8h-5v7h5M7 15v3"/></svg>PCB Design &amp; Testing</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-4 3 8 3-8 3 8 2-4h3"/></svg>Electronic Circuit Assembly</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12l7-7M20 9a9 9 0 1 1-5-5M16 12a4 4 0 1 1-4-4"/></svg>Sensor Integration &amp; Instrumentation</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16M7 21v-4h7v4M10 17L6 9l5-5 8 4-2 4-7-3 4 8M17 12l1 4 4-2"/></svg>Robotics &amp; Mechatronic Systems</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h2m16 0h2M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M9 15V9l3 4 3-4v6"/></svg>Motor &amp; Motion Control</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM9 4v16m6-16v16M5 8h1m5 0h1m5 0h1M5 16h1m5 0h1m5 0h1"/></svg>PLC &amp; Industrial Automation</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h14v12H2zM9 6v12m0-6h13M5 18v3m8-3v3"/></svg>Hydraulics &amp; Pneumatics</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h19l-4-4M22 17H3l4 4"/></svg>Modbus RTU &amp; RS-485</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h18v12H2zM22 10v4M12 8l-4 5h6l-3 3"/></svg>EV Battery Thermal Management</li></ul></article><article><h3>Software</h3><ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"/></svg>C / Embedded C</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V5q0-3 6-3t6 3v5q0 2-3 2H9q-3 0-3 3v2H4q-4-5 0-9h8M18 7h2q4 5 0 9H12m6 0v3q0 3-6 3t-6-3M10 5h.2M14 19h.2"/></svg>Python</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15l7-4 6-9 7 19-9-6-5 4zM9 11l4 4 2-13"/></svg>MATLAB</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h7v6H2zM15 15h7v6h-7zM9 6h3v12h3"/></svg>Simulink</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8v14H3zM5 4h4M14 7h7v14h-7zM16 4h3M5 12h4m-2-2v4m9-2h3"/></svg>Simscape Battery</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 8h18M7 11l3 3-3 3m6 0h4"/></svg>Arduino IDE</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21V10l7-4v5l6-5v5h2V3h4v18zM6 16h1m4 0h1m4 0h1"/></svg>Automation Studio</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v20M21 2v20M3 7h6m0-3v6m5-6v6m0-3h7M3 17h6m0-3v6m5-6v6m0-3h7"/></svg>Ladder Logic</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v14H2zM12 17v4m-5 0h10M5 12l4-4 4 4 5-6"/></svg>SCADA &amp; HMI Fundamentals</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h5l3-9 4 16 3-7h5"/></svg>PID Control</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5H9zM12 8v5M5 16v-3h14v3M2 16h6v5H2zM16 16h6v5h-6z"/></svg>Industrial IoT (IIoT)</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a3 3 0 1 0 0-6 3 3 0 1 0 0 6v8a3 3 0 1 0 0 6 3 3 0 1 0 0-6M6 15q12 0 12-6a3 3 0 1 0 0-6 3 3 0 1 0 0 6"/></svg>Git &amp; GitHub</li></ul></article><article><h3>Currently Exploring</h3><ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM6 8h7v8H6zM16 9h2m-2 3h2m-2 3h2"/></svg>STM32</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>AUTOSAR</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h20M2 14h20M6 10V4h4v6m4 4v6h4v-6"/></svg>CAN Bus</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h1m6 0h1m6 0h1M5 12h1m6 0h1m6 0h1M5 19h1m6 0h1m6 0h1"/></svg>ROS 2</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 14h7v7h-7zM10 6h8v5m-3-3 3 3 3-3M14 18H6v-5m-3 3 3-3 3 3"/></svg>Model-Based Development</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M12 2v5"/></svg>Edge AI</li></ul></article></div></section>
+<section id="projects" class="reveal"><h2>Projects</h2><div class="works"><button type="button" class="work" style="--ink:#39dcff" aria-haspopup="dialog" aria-controls="work0" onclick="document.getElementById('work0').showModal()"><span class="drawing"><img src="arm.svg" alt=""></span><span class="category">Robotics</span><strong>3-axis robotic arm</strong><span class="lead">Mapping a target position to servo angles for the base and shoulder.</span><span class="tools"><span>MATLAB</span><span>Regression</span><span>Servo control</span></span><span class="read">View project <span>↗</span></span></button><button type="button" class="work" style="--ink:#58efc5" aria-haspopup="dialog" aria-controls="work1" onclick="document.getElementById('work1').showModal()"><span class="drawing"><img src="ev.svg" alt=""></span><span class="category">Electric vehicles</span><strong>EV battery thermal management</strong><span class="lead">Comparing cell temperature with and without liquid cooling under the same load.</span><span class="tools"><span>Simulink</span><span>MATLAB</span><span>Cell modelling</span></span><span class="read">View project <span>↗</span></span></button><button type="button" class="work" style="--ink:#ffbb72" aria-haspopup="dialog" aria-controls="work2" onclick="document.getElementById('work2').showModal()"><span class="drawing"><img src="pcb.svg" alt=""></span><span class="category">Electronics</span><strong>Automated PCB testing</strong><span class="lead">Moving repetitive manual board checks into a dedicated test fixture.</span><span class="tools"><span>PCB assembly</span><span>Testing</span><span>R&D</span></span><span class="read">View project <span>↗</span></span></button><button type="button" class="work" style="--ink:#ac9aff" aria-haspopup="dialog" aria-controls="work3" onclick="document.getElementById('work3').showModal()"><span class="drawing"><img src="robot.svg" alt=""></span><span class="category">Control systems</span><strong>PID line-following robot</strong><span class="lead">Steering through bends by varying the speed of two drive motors.</span><span class="tools"><span>PID</span><span>IR sensors</span><span>TB6612FNG</span></span><span class="read">View project <span>↗</span></span></button><button type="button" class="work" style="--ink:#53beff" aria-haspopup="dialog" aria-controls="work4" onclick="document.getElementById('work4').showModal()"><span class="drawing"><img src="screen.svg" alt=""></span><span class="category">Industrial IoT</span><strong>Modbus sensor dashboard</strong><span class="lead">Bringing temperature, pressure and motor speed into a single monitoring view.</span><span class="tools"><span>Python</span><span>Modbus RTU</span><span>RS-485</span></span><span class="read">View project <span>↗</span></span></button><button type="button" class="work" style="--ink:#ff907f" aria-haspopup="dialog" aria-controls="work5" onclick="document.getElementById('work5').showModal()"><span class="drawing"><img src="sensor.svg" alt=""></span><span class="category">Embedded systems</span><strong>IoT gas and flame detection</strong><span class="lead">Combining local warning lights and sound with remote phone alerts.</span><span class="tools"><span>Arduino</span><span>ESP8266</span><span>Blynk</span></span><span class="read">View project <span>↗</span></span></button></div></section><dialog class="case" id="work0" aria-labelledby="name0" style="--ink:#39dcff"><form method="dialog"><button aria-label="Close project">×</button></form><span class="drawing"><img src="arm.svg" alt=""></span><h2 id="name0">3-axis robotic arm</h2><span class="tools"><span>MATLAB</span><span>Regression</span><span>Servo control</span></span><h3>My work</h3><p>I used paired X–Y coordinates and joint angles to explore how a regression model could predict servo commands. The training exercise covers two joints of the three-axis arm.</p><h3>Next test</h3><p>The next step is to measure the distance between the requested point and the actual gripper position, especially at points outside the training set.</p></dialog><dialog class="case" id="work1" aria-labelledby="name1" style="--ink:#58efc5"><form method="dialog"><button aria-label="Close project">×</button></form><span class="drawing"><img src="ev.svg" alt=""></span><h2 id="name1">EV battery thermal management</h2><span class="tools"><span>Simulink</span><span>MATLAB</span><span>Cell modelling</span></span><h3>My work</h3><p>For our Tata AutoComp collaboration, I linked an equivalent circuit model to a thermal model. The electrical model tracks charge and voltage. The thermal model balances heat generated by the cell against heat removed by the coolant.</p><h3>Engineering notes</h3><p>Holding the current profile constant lets me isolate the effect of cooling and compare simulated temperature curves. Physical testing is still needed to validate the predictions.</p></dialog><dialog class="case" id="work2" aria-labelledby="name2" style="--ink:#ffbb72"><form method="dialog"><button aria-label="Close project">×</button></form><span class="drawing"><img src="pcb.svg" alt=""></span><h2 id="name2">Automated PCB testing</h2><span class="tools"><span>PCB assembly</span><span>Testing</span><span>R&D</span></span><h3>My work</h3><p>As an R&D intern at Faraday Ozone, I worked on a PCB testing kit and followed boards through soldering, inspection and electrical testing.</p><h3>Engineering notes</h3><p>A fixture gives an operator a consistent way to connect each board. That consistency helps distinguish a connection problem from a fault on the board.</p></dialog><dialog class="case" id="work3" aria-labelledby="name3" style="--ink:#ac9aff"><form method="dialog"><button aria-label="Close project">×</button></form><span class="drawing"><img src="robot.svg" alt=""></span><h2 id="name3">PID line-following robot</h2><span class="tools"><span>PID</span><span>IR sensors</span><span>TB6612FNG</span></span><h3>My work</h3><p>I used a reflectance sensor array to estimate how far the line was from the robot’s centre. The PID controller converted that error into a speed correction sent to the motor driver.</p><h3>Engineering notes</h3><p>A strong correction helps on tight turns but can make the robot oscillate on straight sections. The rate of change of the error helps damp that motion.</p></dialog><dialog class="case" id="work4" aria-labelledby="name4" style="--ink:#53beff"><form method="dialog"><button aria-label="Close project">×</button></form><span class="drawing"><img src="screen.svg" alt=""></span><h2 id="name4">Modbus sensor dashboard</h2><span class="tools"><span>Python</span><span>Modbus RTU</span><span>RS-485</span></span><h3>My work</h3><p>I built a Python client to poll a simulated Modbus TCP device and display register values. I also studied how an RTU frame carries device addresses, data and a CRC on an RS-485 network.</p><h3>Engineering notes</h3><p>Testing with simulated registers lets me check address mapping and display units before connecting physical devices. The TCP simulation and RTU hardware are separate stages.</p></dialog><dialog class="case" id="work5" aria-labelledby="name5" style="--ink:#ff907f"><form method="dialog"><button aria-label="Close project">×</button></form><span class="drawing"><img src="sensor.svg" alt=""></span><h2 id="name5">IoT gas and flame detection</h2><span class="tools"><span>Arduino</span><span>ESP8266</span><span>Blynk</span></span><h3>My work</h3><p>I connected gas and flame sensors to an Arduino and used an LED and buzzer for local feedback. A NodeMCU provided the Wi-Fi connection for Blynk notifications.</p><h3>Engineering notes</h3><p>Local feedback and phone notifications serve different purposes. The prototype demonstrates both paths and is intended for learning, not as a certified fire alarm.</p></dialog>
+<section id="contact" class="reveal">
+<div class="invite"><strong>Contact me</strong>
+<h2>Let’s build<br>something <em>together.</em></h2>
+<p>I’m open to internships and research collaborations in robotics, automotive systems and automation.</p>
+<a class="write" href="mailto:sakthivardhan007@gmail.com">Send an email <span>↗</span></a>
+</div>
+<div class="channels">
+<a href="mailto:sakthivardhan007@gmail.com"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span><small>Email</small>sakthivardhan007@gmail.com</span></a>
+<a href="tel:+918903888445"><svg viewBox="0 0 24 24"><path d="M6 3H3Q1 20 19 22l3-5-6-4-3 3-5-5 3-3-4-5Z"/></svg><span><small>Phone</small>+91 89038 88445</span></a>
+<a href="https://www.linkedin.com/in/sakthivardhan-s-81132b328/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path stroke-width="2.4" d="M7 11v6m0-10v.2M11 11v6m0-3c0-4 6-5 6 0v3"/></svg><span><small>LinkedIn</small>Sakthivardhan S</span></a>
+<a href="https://github.com/Sakthi-vardhan" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 22v-4c-5 2-5-2-7-2m13 6v-4q0-2-1-2c5-1 8-4 5-10l-.2-3-4 1.6a13 13 0 0 0-6 0L5 3v3c-3 6 0 9 5 10q-1 0-1 2"/></svg><span><small>GitHub</small>@Sakthi-vardhan</span></a>
+</div></section>
+
+<script>
+const bodyEl=document.body;
+const themeToggleBtn=document.querySelector('.toggle-btn');
+function theme(light){bodyEl.classList.toggle("light",light);themeToggleBtn.querySelector("span").textContent=light?"Dark Mode":"Light Mode"}
+function toggleMode(){theme(!bodyEl.classList.contains("light"));localStorage.theme=bodyEl.className}
+theme(localStorage.theme==="light")
+const textArray=["Mechatronics Engineering Student","Robotics Enthusiast","Industrial Automation","IoT Developer"];
+let textIndex=0,charIndex=0;
+const typingElement=document.getElementById("typing-text");
+function type(){if(charIndex<textArray[textIndex].length){typingElement.textContent+=textArray[textIndex].charAt(charIndex);charIndex++;setTimeout(type,100);}else{setTimeout(erase,1500);}}
+function erase(){if(charIndex>0){typingElement.textContent=textArray[textIndex].substring(0,charIndex-1);charIndex--;setTimeout(erase,50);}else{textIndex=(textIndex+1)%textArray.length;setTimeout(type,500);}}
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)typingElement.textContent=textArray[0];else type();
+const revealEls=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}});},{threshold:0.03});
+revealEls.forEach(el=>observer.observe(el));
+</script></body></html>

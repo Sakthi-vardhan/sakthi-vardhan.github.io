@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 460" role="img" aria-label="Concept drawing of an articulated robotic arm">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#15364a"/></pattern>
+<pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#2298bf"/></pattern>
+<g id="joint"><circle r="39" fill="#39dcff"/><circle cx="-7" r="36"/><circle cx="-7" r="29" stroke-dasharray="2 8" stroke-width="4"/><circle cx="-7" r="21" fill="url(#h)"/><circle cx="-7" r="12"/><circle cx="-7" r="5" fill="#39dcff"/></g></defs>
+
+<g stroke="#39dcff" fill="none"><path stroke-dasharray="5 5" d="M34 346H430M170 45V427M90 94H465M410 62V390M30 250A206 206 0 0 1 360 215"/><path d="M58 94V346M51 101L65 87M51 353L65 339M40 420H459"/></g>
+<g fill="#08233a" stroke="#39dcff" stroke-width="2.2" stroke-linejoin="round">
+<path d="M107 355Q26 255 163 90Q196 46 255 94L403 160" fill="none" stroke-width="6"/>
+<path d="M86 419V402L110 393H235L260 402V419Z"/><path d="M86 404H260V414H86Z" fill="url(#h)"/>
+<rect x="111" y="366" width="122" height="32" rx="5"/><path d="M111 374H233M111 387H233M199 374H233V387H199Z" fill="#39dcff"/>
+<path d="M125 366V317L156 293H199L220 320V366Z"/>
+<path d="M128 308L172 90L233 101L203 329Z" fill="#39dcff"/>
+<path d="M128 308L172 90L219 101L187 329Z"/><path d="M143 285L173 132L203 136L181 291Z" fill="url(#h)"/>
+<path d="M182 113L209 63L420 158L401 198Z" fill="#39dcff"/><path d="M186 104L209 63L414 153L399 185Z"/><path d="M238 89L383 151L377 162L232 104Z" fill="url(#h)"/>
+<use href="#joint" x="169" y="320"/><use href="#joint" x="205" y="95"/>
+<path d="M386 175H432V231H386Z"/><path d="M419 178H432V231H419Z" fill="url(#h)"/><use href="#joint" transform="translate(411 173) scale(.73)"/>
+<rect x="377" y="224" width="64" height="15"/><path d="M384 239L364 265L377 300H385L378 267L403 239ZM434 239L454 265L441 300H433L440 267L415 239Z"/><circle cx="393" cy="246" r="3"/><circle cx="425" cy="246" r="3"/></g>
+<g font-family="monospace" font-size="12" fill="#39dcff"><path d="M222 303L280 270H330M290 108L329 53H382" stroke="#39dcff" fill="none"/><text x="280" y="263">J1</text><text x="330" y="46">LINK 02</text></g></svg>
